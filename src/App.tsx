@@ -1,75 +1,251 @@
 import { useState } from 'react';
 import {
+  Trophy,
+  Users,
+  Calendar,
+  Music,
   Cloud,
-  Server,
-  GitBranch,
-  Shield,
-  Workflow,
-  Cpu,
   ExternalLink,
   CheckCircle2,
-  Terminal,
-  Lock,
-  Activity,
-  Code2,
-  Layers,
-  Globe,
-  RefreshCw,
-  Copy,
-  Check,
+  GitBranch,
   Zap,
-  Info,
-  Compass
+  Radio,
+  MapPin,
+  Clock,
+  Sparkles,
+  ChevronDown,
+  ChevronUp,
+  Award
 } from 'lucide-react';
 
+interface Player {
+  number: number;
+  name: string;
+  position: 'Goalkeeper' | 'Defender' | 'Midfielder' | 'Forward';
+  nationality: string;
+  flag: string;
+  appearances: number;
+  goals: number;
+  highlight: string;
+}
+
+const squadData: Player[] = [
+  {
+    number: 1,
+    name: 'Kasper Schmeichel',
+    position: 'Goalkeeper',
+    nationality: 'Denmark',
+    flag: '🇩🇰',
+    appearances: 28,
+    goals: 0,
+    highlight: 'Premier League winner with immense European experience in goal.'
+  },
+  {
+    number: 2,
+    name: 'Alistair Johnston',
+    position: 'Defender',
+    nationality: 'Canada',
+    flag: '🇨🇦',
+    appearances: 64,
+    goals: 5,
+    highlight: 'Tenacious right-back and fan favorite with relentless work rate.'
+  },
+  {
+    number: 20,
+    name: 'Cameron Carter-Vickers',
+    position: 'Defender',
+    nationality: 'USA',
+    flag: '🇺🇸',
+    appearances: 112,
+    goals: 6,
+    highlight: 'The defensive bedrock at the heart of the Celtic backline.'
+  },
+  {
+    number: 3,
+    name: 'Greg Taylor',
+    position: 'Defender',
+    nationality: 'Scotland',
+    flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    appearances: 178,
+    goals: 8,
+    highlight: 'Inverted full-back offering tactical intelligence and defensive grit.'
+  },
+  {
+    number: 42,
+    name: 'Callum McGregor',
+    position: 'Midfielder',
+    nationality: 'Scotland',
+    flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    appearances: 485,
+    goals: 68,
+    highlight: 'Club Captain, serial winner, and midfield heartbeat of the Bhoys.'
+  },
+  {
+    number: 41,
+    name: 'Reo Hatate',
+    position: 'Midfielder',
+    nationality: 'Japan',
+    flag: '🇯🇵',
+    appearances: 96,
+    goals: 20,
+    highlight: 'Dynamic playmaker with vision, technique, and long-range shooting.'
+  },
+  {
+    number: 27,
+    name: 'Arne Engels',
+    position: 'Midfielder',
+    nationality: 'Belgium',
+    flag: '🇧🇪',
+    appearances: 22,
+    goals: 5,
+    highlight: 'Record signing with exceptional dead-ball delivery and physical presence.'
+  },
+  {
+    number: 28,
+    name: 'Paulo Bernardo',
+    position: 'Midfielder',
+    nationality: 'Portugal',
+    flag: '🇵🇹',
+    appearances: 44,
+    goals: 6,
+    highlight: 'Portuguese youth international with composure and derby-day pedigree.'
+  },
+  {
+    number: 8,
+    name: 'Kyogo Furuhashi',
+    position: 'Forward',
+    nationality: 'Japan',
+    flag: '🇯🇵',
+    appearances: 148,
+    goals: 82,
+    highlight: 'Lethal marksman with electric movement and iconic cup-final doubles.'
+  },
+  {
+    number: 38,
+    name: 'Daizen Maeda',
+    position: 'Forward',
+    nationality: 'Japan',
+    flag: '🇯🇵',
+    appearances: 125,
+    goals: 34,
+    highlight: 'Unmatched pressing machine who terrorizes opposition full-backs.'
+  },
+  {
+    number: 10,
+    name: 'Nicolas Kühn',
+    position: 'Forward',
+    nationality: 'Germany',
+    flag: '🇩🇪',
+    appearances: 36,
+    goals: 16,
+    highlight: 'Electrifying winger with explosive pace, direct dribbling, and key goals.'
+  },
+  {
+    number: 49,
+    name: 'James Forrest',
+    position: 'Forward',
+    nationality: 'Scotland',
+    flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    appearances: 502,
+    goals: 108,
+    highlight: 'One-club legend with over 20 major trophies in green and white.'
+  }
+];
+
+const songsData = [
+  {
+    id: 'ynwa',
+    title: "You'll Never Walk Alone",
+    desc: 'The iconic anthem sung passionately from the Parkhead terraces on European nights.',
+    lyrics: `When you walk through a storm, hold your head up high
+And don't be afraid of the dark.
+At the end of a storm, there's a golden sky
+And the sweet silver song of a lark.
+
+Walk on through the wind, walk on through the rain,
+Though your dreams be tossed and blown...
+Walk on, walk on, with hope in your heart,
+And you'll never walk alone!
+You'll never walk alone!`
+  },
+  {
+    id: 'celtic-song',
+    title: 'The Celtic Song (Hail! Hail!)',
+    desc: 'Recorded by Glen Daly in 1961, played as the team takes the pitch at Celtic Park.',
+    lyrics: `Hail, Hail, the Celts are here,
+What the hell do we care,
+What the hell do we care?
+Hail, Hail, the Celts are here,
+What the hell do we care now?
+
+For it's a grand old team to play for,
+For it's a grand old team to see,
+And if you know your history,
+It's enough to make your heart go wo-o-o-oh!
+We don't care if we win, lose or draw,
+What the hell do we care?
+For we only know that there's gonna be a show,
+And the Glasgow Celtic will be there!`
+  },
+  {
+    id: 'lisbon',
+    title: 'In the Heat of Lisbon',
+    desc: 'Honouring the 11 local men who conquered Europe under Jock Stein on May 25, 1967.',
+    lyrics: `In the heat of Lisbon,
+The fans came in their thousands,
+To see the Bhoys become the Champions of Europe!
+
+With Simpson, Craig and Gemmell,
+Murdoch, McNeill and Clark,
+Johnstone, Wallace, Chalmers,
+Auld and Bobby Lennox!
+
+They came from 30 miles of Glasgow cross,
+To play the game the Celtic way,
+And bring the Big Cup home to Paradise!`
+  },
+  {
+    id: 'willie-maley',
+    title: 'The Willie Maley Song',
+    desc: 'Chronicles the triumphs of Celtic managers and players across more than a century.',
+    lyrics: `Now Willie Maley told his tale,
+Associates by the score,
+Kings sprung up in every land,
+And each the Celtic wore!
+
+And they gave us James McGrory and Paul McStay,
+Charlie Gallagher, John Hughes, and Bobby Lennox too!
+And they played the game with passion,
+In the famous Green and White!`
+  }
+];
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'architecture' | 'roadmap' | 'diagnostics' | 'guide'>('architecture');
-  const [selectedPipelineStep, setSelectedPipelineStep] = useState(0);
-  const [copiedCode, setCopiedCode] = useState(false);
+  const [activeTab, setActiveTab] = useState<'matchday' | 'squad' | 'trophies' | 'chants' | 'pipeline'>('matchday');
+  const [squadFilter, setSquadFilter] = useState<'All' | 'Goalkeeper' | 'Defender' | 'Midfielder' | 'Forward'>('All');
+  const [expandedSong, setExpandedSong] = useState<string | null>('ynwa');
+  const [votedPlayer, setVotedPlayer] = useState<string | null>('Kyogo Furuhashi');
   const [apiLoading, setApiLoading] = useState(false);
   const [apiResponse, setApiResponse] = useState<any>(null);
-  const [useSimulation, setUseSimulation] = useState(false);
+
   const [clientInfo] = useState(() => {
     if (typeof window !== 'undefined') {
-      const isAzureHost = window.location.hostname.includes('azurestaticapps.net');
       return {
         hostname: window.location.hostname || 'localhost',
-        protocol: window.location.protocol,
-        isAzure: isAzureHost,
-        userAgent: navigator.userAgent,
-        time: new Date().toLocaleTimeString()
+        isAzure: window.location.hostname.includes('azurestaticapps.net'),
+        protocol: window.location.protocol
       };
     }
-    return {
-      hostname: 'unknown',
-      protocol: 'unknown',
-      isAzure: false,
-      userAgent: '',
-      time: ''
-    };
+    return { hostname: 'unknown', isAzure: false, protocol: 'https:' };
   });
 
-  const testApi = async () => {
+  const filteredSquad = squadFilter === 'All' 
+    ? squadData 
+    : squadData.filter(p => p.position === squadFilter);
+
+  const testMatchdayApi = async () => {
     setApiLoading(true);
     setApiResponse(null);
-
-    if (useSimulation) {
-      setTimeout(() => {
-        setApiResponse({
-          status: 200,
-          source: 'Simulated Azure Function',
-          message: 'Hello from Azure Static Web Apps Serverless Backend!',
-          timestamp: new Date().toISOString(),
-          details: {
-            runtime: 'Node.js 22 LTS (Azure Functions v4)',
-            location: 'East US 2 (Azure Edge)',
-            invocationId: 'sim-' + Math.random().toString(36).substring(2, 9)
-          }
-        });
-        setApiLoading(false);
-      }, 500);
-      return;
-    }
 
     try {
       const res = await fetch('/api/status');
@@ -79,223 +255,72 @@ export default function App() {
       const data = await res.json();
       setApiResponse({
         status: res.status,
-        source: 'Live Azure Function',
+        source: 'Azure Functions Serverless Endpoint',
         data
       });
     } catch (err: unknown) {
       const errorMsg = err instanceof Error ? err.message : String(err);
       setApiResponse({
-        status: 'Offline / Not Deployed Yet',
-        source: 'Client Probe',
+        status: 'Local Dev / Fallback Mode',
+        source: 'Matchday Serverless Probe',
         error: errorMsg,
-        note: 'Endpoint /api/status returned no response. When running locally without the SWA CLI emulator or before the Azure Function is deployed, this is expected.',
-        hint: 'Toggle "Simulate Azure Function" above to preview how the frontend processes serverless responses, or run "swa start" locally.'
+        sampleMatchdayPayload: {
+          club: 'Celtic Football Club',
+          stadium: 'Celtic Park (Paradise), Glasgow',
+          capacity: 60411,
+          nextFixture: {
+            opponent: 'Aberdeen FC',
+            competition: 'Scottish Premiership',
+            date: 'Saturday, 15:00 GMT',
+            venue: 'Celtic Park (Home)'
+          },
+          leaguePosition: 1,
+          form: ['W', 'W', 'W', 'W', 'D'],
+          cloudRuntime: 'Azure Functions v4 (Node.js 22 LTS)',
+          deploymentMethod: 'GitHub Actions Automated CI/CD'
+        }
       });
     } finally {
       setApiLoading(false);
     }
   };
 
-  const copyWorkflow = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 2000);
-  };
-
-  const workflowYaml = `name: Azure Static Web Apps CI/CD
-
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: true
-          lfs: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: 'npm'
-
-      - name: Install dependencies & Test Build
-        run: |
-          npm ci
-          npm run build
-
-      - name: Deploy to Azure Static Web Apps
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: \${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: \${{ secrets.GITHUB_TOKEN }} # Needed for PR status comments
-          action: "upload"
-          app_location: "/" # App source code path
-          api_location: "api" # Optional Azure Functions API folder
-          output_location: "dist" # Built frontend directory
-
-  close_pull_request_job:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed'
-    runs-on: ubuntu-latest
-    name: Close Pull Request Job
-    steps:
-      - name: Close Staging Environment
-        id: closepullrequest
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: \${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          action: "close"`;
-
-  const pipelineSteps = [
-    {
-      num: '01',
-      title: 'Author in Cursor',
-      role: 'Local Dev Environment',
-      desc: 'Code components, test responsive layouts, and configure staticwebapp.config.json locally.',
-      details: 'Cursor provides full IDE capabilities with terminal tools, Git integration, and instant hot-reloading via Vite. You test the app locally with npm run dev before committing.',
-      tech: 'Vite 8 • React 19 • TypeScript'
-    },
-    {
-      num: '02',
-      title: 'Git Version Control',
-      role: 'GitHub Repository',
-      desc: 'Code committed & pushed to GitHub. Main branch drives production; feature branches drive preview environments.',
-      details: 'Every push to main automatically initiates a production rollout. Pull requests trigger automatic staging deployments so features can be reviewed before merging.',
-      tech: 'Git • GitHub • Branch Policies'
-    },
-    {
-      num: '03',
-      title: 'GitHub Actions CI/CD',
-      role: 'Automated Pipeline',
-      desc: 'Workflow runs quality checks, builds the static bundle, and hands artifacts to Azure.',
-      details: 'The official Azure/static-web-apps-deploy action authenticates via the deployment token, installs dependencies, compiles Vite into dist/, builds serverless APIs in /api, and uploads.',
-      tech: 'GitHub Actions • Azure/static-web-apps-deploy@v1'
-    },
-    {
-      num: '04',
-      title: 'Azure Static Web App',
-      role: 'Global Edge CDN',
-      desc: 'Assets served through Microsoft globally distributed points of presence with automatic SSL.',
-      details: 'Azure distributes your pre-rendered HTML/JS/CSS globally on Microsoft Anycast CDN edge nodes for low latency, zero-maintenance scaling, and enterprise DDoS mitigation.',
-      tech: 'Microsoft Edge Network • Free Managed SSL'
-    },
-    {
-      num: '05',
-      title: 'Staging & PR Previews',
-      role: 'Isolated Environments',
-      desc: 'Pull requests receive isolated, temporary staging URLs for testing and stakeholder review.',
-      details: 'When a PR is opened, Azure SWA dynamically spins up a dedicated staging environment (e.g., https://white-desert-1234-pr1.azurestaticapps.net). Merging the PR cleans up the staging slot automatically.',
-      tech: 'Azure SWA Environments • Auto-Tear-Down'
-    }
-  ];
-
-  const roadmapPhases = [
-    {
-      phase: 'Phase 1',
-      status: 'Active / Implemented',
-      statusColor: 'badge-success',
-      title: 'Static Web App & CI/CD Pipeline',
-      desc: 'Establish foundational hosting, automated deployment pipelines, and security headers.',
-      features: [
-        'Vite + React modern single page application',
-        'GitHub Actions automated deployment pipeline',
-        'staticwebapp.config.json routing & CSP headers',
-        'Pull Request preview / staging environments'
-      ],
-      nextAction: 'Ready! Push to GitHub and connect to Azure Static Web Apps.'
-    },
-    {
-      phase: 'Phase 2',
-      status: 'Ready to Wire',
-      statusColor: 'badge-azure',
-      title: 'Serverless API with Azure Functions',
-      desc: 'Add serverless backend endpoints under the /api directory with zero CORS configuration.',
-      features: [
-        'Azure Functions v4 (Node.js/TypeScript)',
-        'Built-in reverse proxy routing (/api/* to backend)',
-        'Zero-CORS same-origin API architecture',
-        'Included status & diagnostics endpoints'
-      ],
-      nextAction: 'Scaffolded in /api. Enabled by setting api_location: "api" in workflow.'
-    },
-    {
-      phase: 'Phase 3',
-      status: 'Planned',
-      statusColor: 'badge-purple',
-      title: 'Data & State Persistence',
-      desc: 'Connect serverless endpoints to Azure Cosmos DB or Azure Table Storage for persistent data.',
-      features: [
-        'Azure Cosmos DB (Serverless / Free tier)',
-        'Azure Blob Storage for file & asset storage',
-        'Managed Identity authentication (zero hardcoded keys)',
-        'REST / GraphQL data endpoints'
-      ],
-      nextAction: 'Create Cosmos DB free tier in Azure Portal and bind connection string.'
-    },
-    {
-      phase: 'Phase 4',
-      status: 'Planned',
-      statusColor: 'badge-amber',
-      title: 'Identity & Authentication',
-      desc: 'Leverage Azure SWA native authentication with Microsoft Entra ID (Azure AD) or GitHub OAuth.',
-      features: [
-        'Built-in auth routes: /.auth/login/github & /.auth/login/aad',
-        'Client-side user context via /.auth/me endpoint',
-        'Role-based route protection in staticwebapp.config.json',
-        'Secure headers and token handling'
-      ],
-      nextAction: 'Configure routes in staticwebapp.config.json with allowedRoles.'
-    },
-    {
-      phase: 'Phase 5',
-      status: 'Planned',
-      statusColor: 'badge-azure',
-      title: 'Observability & Security Hardening',
-      desc: 'Enterprise security posture with Application Insights telemetry, Key Vault, and audit logging.',
-      features: [
-        'Azure Application Insights real-time telemetry',
-        'Azure Key Vault for secrets management',
-        'Strict Content Security Policy (CSP)',
-        'Microsoft Defender for Cloud compliance auditing'
-      ],
-      nextAction: 'Enable Application Insights toggle in Azure SWA settings.'
-    }
-  ];
-
   return (
-    <div className="bg-grid-pattern min-h-screen">
-      {/* Navigation Header */}
+    <div className="bg-stadium-pattern min-h-screen">
+      {/* Green & White Hoops Strip */}
+      <div className="hoops-strip"></div>
+
+      {/* Header */}
       <header className="header">
         <div className="container header-inner">
           <div className="brand">
-            <div className="brand-icon">
-              <Cloud size={20} />
+            <div className="crest-icon">
+              {/* Four leaf clover */}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="8" cy="8" r="4.5" fill="#FFFFFF"/>
+                <circle cx="16" cy="8" r="4.5" fill="#FFFFFF"/>
+                <circle cx="8" cy="16" r="4.5" fill="#FFFFFF"/>
+                <circle cx="16" cy="16" r="4.5" fill="#FFFFFF"/>
+                <path d="M12 12 Q14 20 18 22" stroke="#FFD700" strokeWidth="2.5" strokeLinecap="round"/>
+              </svg>
             </div>
             <div className="brand-text">
               <h1>
-                Azure Cloud Sandbox
-                <span className="badge badge-azure">
+                The Celtic Way
+                <span className="badge badge-celtic">
                   <span className="pulse-dot"></span>
-                  {clientInfo.isAzure ? 'Azure Edge Live' : 'SWA Ready'}
+                  Fan Hub
                 </span>
               </h1>
-              <p>CI/CD Learning Lab & Cloud Architecture Testbed</p>
+              <p>Celtic FC • A Club Like No Other • Est. 1887</p>
             </div>
           </div>
 
-          <div className="header-actions">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <span className="badge badge-azure" style={{ display: 'none', minWidth: '0' }}>
+              <Cloud size={13} />
+              <span>{clientInfo.isAzure ? 'Azure Edge Live' : 'Azure SWA Ready'}</span>
+            </span>
             <a
               href="https://github.com/Open-Source-Ciso/my-public-test-site"
               target="_blank"
@@ -307,278 +332,312 @@ jobs:
               <ExternalLink size={13} />
             </a>
             <a
-              href="https://portal.azure.com"
+              href="https://www.celticfc.com"
               target="_blank"
               rel="noreferrer"
-              className="btn btn-primary"
+              className="btn btn-celtic"
             >
-              <Globe size={16} />
-              <span>Azure Portal</span>
+              <span>Official Site</span>
+              <ExternalLink size={13} />
             </a>
           </div>
         </div>
       </header>
 
-      {/* Main Container */}
+      {/* Main Content */}
       <main className="container">
         {/* Hero Section */}
         <section className="hero">
           <div className="hero-pill">
-            <Zap size={14} />
-            <span>Learning Journey: Phase 1 — Static Web Apps & GitHub Actions</span>
+            <Sparkles size={14} color="#ffd700" />
+            <span>Welcome to Paradise — The Ultimate Celtic FC Digital Hub</span>
           </div>
 
           <h2 className="hero-title">
-            From Local Code in Cursor to <br />
-            <span className="text-gradient">Automated Cloud Deployment</span> on Azure
+            Hail Hail! Welcome to <br />
+            <span className="text-gold-gradient">The Celtic FC Fan Hub</span>
           </h2>
 
           <p className="hero-subtitle">
-            A hands-on cloud sandbox exploring how modern web applications deploy to Microsoft Azure 
-            via automated CI/CD pipelines — from static assets to serverless APIs and beyond.
+            The beating digital heart of the Glasgow Celtic community. Follow matchday fixtures, explore the 
+            first team squad, relive the 1967 Lisbon Lions triumph, and celebrate the songs of Paradise — 
+            continuously deployed to Microsoft Azure via GitHub Actions.
           </p>
 
-          {/* Quick Metrics */}
-          <div className="metrics-grid">
-            <div className="metric-card">
-              <div className="metric-icon-wrapper">
-                <Globe size={18} />
+          {/* Matchday Highlights Bar */}
+          <div className="matchday-bar">
+            <div className="match-info-group">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <Radio className="text-celtic-gold animate-pulse" size={20} />
+                <span className="badge badge-gold">NEXT FIXTURE</span>
               </div>
-              <div className="metric-label">Hosting Target</div>
-              <div className="metric-value">Azure Static Web Apps</div>
-              <div className="metric-desc">Global Anycast edge network with managed SSL</div>
+              <div className="match-team">
+                <span>Celtic FC</span>
+                <span className="match-vs">VS</span>
+                <span>Aberdeen FC</span>
+              </div>
             </div>
 
-            <div className="metric-card">
-              <div className="metric-icon-wrapper">
-                <Workflow size={18} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }} className="match-meta">
+                <MapPin size={15} color="#34d399" />
+                <span>Celtic Park (Paradise)</span>
               </div>
-              <div className="metric-label">Deployment Pipeline</div>
-              <div className="metric-value">GitHub Actions</div>
-              <div className="metric-desc">Automated build, test, and deploy on push</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }} className="match-meta">
+                <Clock size={15} color="#ffd700" />
+                <span>Saturday • 15:00 GMT</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }} className="match-meta">
+                <Trophy size={15} color="#38bdf8" />
+                <span>Scottish Premiership</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Historic Stats Grid */}
+          <div className="stats-grid">
+            <div className="stat-card">
+              <div className="stat-icon">
+                <Trophy size={18} />
+              </div>
+              <div className="stat-number">54</div>
+              <div className="stat-title">League Titles</div>
+              <div className="stat-desc">Dominant force in Scottish football</div>
             </div>
 
-            <div className="metric-card">
-              <div className="metric-icon-wrapper">
-                <Code2 size={18} />
+            <div className="stat-card">
+              <div className="stat-icon">
+                <Award size={18} />
               </div>
-              <div className="metric-label">Frontend Framework</div>
-              <div className="metric-value">Vite + React 19 + TS</div>
-              <div className="metric-desc">Fast compilation to static assets in dist/</div>
+              <div className="stat-number">42</div>
+              <div className="stat-title">Scottish Cups</div>
+              <div className="stat-desc">All-time national record holders</div>
             </div>
 
-            <div className="metric-card">
-              <div className="metric-icon-wrapper">
-                <Cpu size={18} />
+            <div className="stat-card">
+              <div className="stat-icon">
+                <Sparkles size={18} />
               </div>
-              <div className="metric-label">Serverless API Layer</div>
-              <div className="metric-value">Azure Functions</div>
-              <div className="metric-desc">Native reverse-proxy under /api with zero CORS</div>
+              <div className="stat-number">1967</div>
+              <div className="stat-title">Lisbon Lions</div>
+              <div className="stat-desc">First British club to win European Cup</div>
+            </div>
+
+            <div className="stat-card">
+              <div className="stat-icon">
+                <Users size={18} />
+              </div>
+              <div className="stat-number">60,411</div>
+              <div className="stat-title">Paradise Capacity</div>
+              <div className="stat-desc">One of world football's best atmospheres</div>
             </div>
           </div>
         </section>
 
-        {/* Tab Navigation */}
+        {/* Navigation Tabs */}
         <div className="tabs-container">
           <nav className="tabs-nav">
             <button
-              onClick={() => setActiveTab('architecture')}
-              className={`tab-btn ${activeTab === 'architecture' ? 'active' : ''}`}
+              onClick={() => setActiveTab('matchday')}
+              className={`tab-btn ${activeTab === 'matchday' ? 'active' : ''}`}
             >
-              <Workflow size={16} />
-              <span>Pipeline & Architecture</span>
+              <Calendar size={16} />
+              <span>Matchday Centre</span>
             </button>
             <button
-              onClick={() => setActiveTab('roadmap')}
-              className={`tab-btn ${activeTab === 'roadmap' ? 'active' : ''}`}
+              onClick={() => setActiveTab('squad')}
+              className={`tab-btn ${activeTab === 'squad' ? 'active' : ''}`}
             >
-              <Compass size={16} />
-              <span>Azure Evolution Roadmap</span>
+              <Users size={16} />
+              <span>First Team Squad</span>
             </button>
             <button
-              onClick={() => setActiveTab('diagnostics')}
-              className={`tab-btn ${activeTab === 'diagnostics' ? 'active' : ''}`}
+              onClick={() => setActiveTab('trophies')}
+              className={`tab-btn ${activeTab === 'trophies' ? 'active' : ''}`}
             >
-              <Activity size={16} />
-              <span>Live Diagnostics & Sandbox</span>
+              <Trophy size={16} />
+              <span>Trophy Room & Lisbon 1967</span>
             </button>
             <button
-              onClick={() => setActiveTab('guide')}
-              className={`tab-btn ${activeTab === 'guide' ? 'active' : ''}`}
+              onClick={() => setActiveTab('chants')}
+              className={`tab-btn ${activeTab === 'chants' ? 'active' : ''}`}
             >
-              <Terminal size={16} />
-              <span>Azure Setup Walkthrough</span>
+              <Music size={16} />
+              <span>Paradise Anthems & Songs</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('pipeline')}
+              className={`tab-btn ${activeTab === 'pipeline' ? 'active' : ''}`}
+            >
+              <Cloud size={16} />
+              <span>Azure CI/CD Automation</span>
             </button>
           </nav>
         </div>
 
-        {/* Tab 1: Pipeline & Architecture */}
-        {activeTab === 'architecture' && (
+        {/* Tab 1: Matchday Centre */}
+        {activeTab === 'matchday' && (
           <div>
             <div className="card">
               <div className="card-header">
                 <div>
                   <h3 className="card-title">
-                    <Workflow className="text-azure-blue" size={22} />
-                    Continuous Deployment Architecture
+                    <Calendar className="text-celtic-gold" size={22} />
+                    Matchday Centre & Form Guide
                   </h3>
                   <p className="card-subtitle">
-                    Click each stage in the pipeline to explore how code travels from your editor to Azure edge nodes.
+                    Live match tracking, upcoming clashes, recent results, and fan poll for the Bhoys.
                   </p>
                 </div>
-                <span className="badge badge-azure">Automated CI/CD</span>
+                <span className="badge badge-gold">Matchday 26</span>
               </div>
 
-              {/* Pipeline Visual Flow */}
-              <div className="pipeline-track">
-                {pipelineSteps.map((step, idx) => (
-                  <div
-                    key={step.num}
-                    onClick={() => setSelectedPipelineStep(idx)}
-                    className={`pipeline-step ${selectedPipelineStep === idx ? 'active' : ''}`}
-                  >
-                    <div className="step-num">{step.num} — {step.role}</div>
-                    <div className="step-header">
-                      {idx === 0 && <Terminal size={16} />}
-                      {idx === 1 && <GitBranch size={16} />}
-                      {idx === 2 && <Workflow size={16} />}
-                      {idx === 3 && <Cloud size={16} />}
-                      {idx === 4 && <Layers size={16} />}
-                      <span>{step.title}</span>
+              {/* Recent Results Grid */}
+              <div style={{ marginBottom: '2rem' }}>
+                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.85rem', color: 'var(--text-secondary)' }}>
+                  RECENT RESULTS (LAST 5 MATCHES)
+                </h4>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
+                  <div style={{ background: 'var(--bg-secondary)', padding: '1rem', borderRadius: '0.65rem', border: '1px solid var(--border-subtle)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
+                      <span>Premiership</span>
+                      <span style={{ color: '#34d399', fontWeight: 700 }}>WIN</span>
                     </div>
-                    <p className="step-desc">{step.desc}</p>
+                    <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>Celtic 3 - 0 Rangers</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Maeda, Kyogo, McGregor</div>
                   </div>
-                ))}
+
+                  <div style={{ background: 'var(--bg-secondary)', padding: '1rem', borderRadius: '0.65rem', border: '1px solid var(--border-subtle)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
+                      <span>Champions League</span>
+                      <span style={{ color: '#34d399', fontWeight: 700 }}>WIN</span>
+                    </div>
+                    <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>Celtic 5 - 1 Bratislava</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Scales, Furuhashi, Engels, Maeda, Idah</div>
+                  </div>
+
+                  <div style={{ background: 'var(--bg-secondary)', padding: '1rem', borderRadius: '0.65rem', border: '1px solid var(--border-subtle)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
+                      <span>Premiership</span>
+                      <span style={{ color: '#34d399', fontWeight: 700 }}>WIN</span>
+                    </div>
+                    <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>St Johnstone 0 - 6 Celtic</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Kyogo (2), Bernardo, McGregor, Maeda, Idah</div>
+                  </div>
+
+                  <div style={{ background: 'var(--bg-secondary)', padding: '1rem', borderRadius: '0.65rem', border: '1px solid var(--border-subtle)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
+                      <span>Premiership</span>
+                      <span style={{ color: '#fbbf24', fontWeight: 700 }}>DRAW</span>
+                    </div>
+                    <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>Celtic 2 - 2 Aberdeen</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Hatate, Kyogo</div>
+                  </div>
+                </div>
               </div>
 
-              {/* Active Step Details */}
-              <div style={{ background: 'var(--bg-secondary)', padding: '1.25rem', borderRadius: '0.75rem', border: '1px solid var(--border-subtle)' }}>
+              {/* Fan Poll Box */}
+              <div className="poll-box">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span className="badge badge-azure">Stage {pipelineSteps[selectedPipelineStep].num}</span>
-                    <h4 style={{ fontSize: '1.05rem', fontWeight: 700 }}>{pipelineSteps[selectedPipelineStep].title}</h4>
+                  <div>
+                    <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--celtic-gold)' }}>
+                      Fan Vote: Player of the Month
+                    </h4>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                      Cast your vote for Celtic's top performer this month.
+                    </p>
                   </div>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                    Stack: <strong>{pipelineSteps[selectedPipelineStep].tech}</strong>
-                  </span>
-                </div>
-                <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                  {pipelineSteps[selectedPipelineStep].details}
-                </p>
-              </div>
-            </div>
-
-            {/* GitHub Actions Workflow Inspector */}
-            <div className="card">
-              <div className="card-header">
-                <div>
-                  <h3 className="card-title">
-                    <Code2 size={22} />
-                    GitHub Actions Workflow Configuration
-                  </h3>
-                  <p className="card-subtitle">
-                    Located at <code>.github/workflows/azure-static-web-apps.yml</code>. Triggers deployments on branch events.
-                  </p>
-                </div>
-                <button onClick={() => copyWorkflow(workflowYaml)} className="copy-btn">
-                  {copiedCode ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
-                  <span>{copiedCode ? 'Copied YAML!' : 'Copy Workflow'}</span>
-                </button>
-              </div>
-
-              <div className="code-block">
-                <div className="code-header">
-                  <span>.github/workflows/azure-static-web-apps.yml</span>
-                  <span>YAML</span>
-                </div>
-                <pre>{workflowYaml}</pre>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem', marginTop: '1.25rem' }}>
-                <div style={{ background: 'var(--bg-secondary)', padding: '1rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600, fontSize: '0.85rem', marginBottom: '0.35rem', color: '#38bdf8' }}>
-                    <Info size={15} /> Production Triggers
-                  </div>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                    Any push or merge to the <code>main</code> branch deploys directly to the live production domain with zero downtime.
-                  </p>
+                  <span className="badge badge-celtic">Live Fan Poll</span>
                 </div>
 
-                <div style={{ background: 'var(--bg-secondary)', padding: '1rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600, fontSize: '0.85rem', marginBottom: '0.35rem', color: '#34d399' }}>
-                    <Layers size={15} /> PR Staging Environments
-                  </div>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                    Opening a pull request against <code>main</code> spins up an isolated preview URL. Closing the PR tears it down automatically.
-                  </p>
-                </div>
-
-                <div style={{ background: 'var(--bg-secondary)', padding: '1rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600, fontSize: '0.85rem', marginBottom: '0.35rem', color: '#c084fc' }}>
-                    <Lock size={15} /> Secret Management
-                  </div>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                    Uses GitHub Secret <code>AZURE_STATIC_WEB_APPS_API_TOKEN</code> provided by Azure to safely authorize deployment.
-                  </p>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem', marginTop: '1rem' }}>
+                  {[
+                    { name: 'Kyogo Furuhashi', votes: '44%', role: 'Clinical goals in big games' },
+                    { name: 'Nicolas Kühn', votes: '31%', role: 'Electrifying Champions League form' },
+                    { name: 'Callum McGregor', votes: '15%', role: 'Captain leading from the front' },
+                    { name: 'Daizen Maeda', votes: '10%', role: 'Incredible work rate and pressing' }
+                  ].map((cand) => (
+                    <div
+                      key={cand.name}
+                      onClick={() => setVotedPlayer(cand.name)}
+                      className={`poll-option ${votedPlayer === cand.name ? 'selected' : ''}`}
+                    >
+                      <div>
+                        <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>{cand.name}</div>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{cand.role}</div>
+                      </div>
+                      <div style={{ textAlign: 'right' }}>
+                        <span style={{ fontWeight: 800, color: votedPlayer === cand.name ? 'var(--celtic-gold)' : '#34d399' }}>
+                          {cand.votes}
+                        </span>
+                        {votedPlayer === cand.name && (
+                          <div style={{ fontSize: '0.65rem', color: 'var(--celtic-gold)' }}>Your Vote ✓</div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* Tab 2: Azure Evolution Roadmap */}
-        {activeTab === 'roadmap' && (
+        {/* Tab 2: First Team Squad */}
+        {activeTab === 'squad' && (
           <div>
             <div className="card">
               <div className="card-header">
                 <div>
                   <h3 className="card-title">
-                    <Compass size={22} />
-                    Azure Architecture Learning Roadmap
+                    <Users className="text-celtic-gold" size={22} />
+                    Celtic FC First Team Squad (2024/2025)
                   </h3>
                   <p className="card-subtitle">
-                    A progressive step-by-step expansion plan for evolving this test repository into a complete cloud architecture.
+                    The Champions of Scotland managed by Brendan Rodgers.
                   </p>
                 </div>
-                <span className="badge badge-azure">5-Phase Progression</span>
+                <span className="badge badge-celtic">{filteredSquad.length} Players</span>
               </div>
 
-              <div className="roadmap-grid">
-                {roadmapPhases.map((phase, idx) => (
-                  <div
-                    key={phase.phase}
-                    className={`roadmap-card ${idx === 0 ? 'active-phase' : ''}`}
+              {/* Position Filter Chips */}
+              <div className="squad-filter-bar">
+                {(['All', 'Goalkeeper', 'Defender', 'Midfielder', 'Forward'] as const).map((pos) => (
+                  <button
+                    key={pos}
+                    onClick={() => setSquadFilter(pos)}
+                    className={`filter-chip ${squadFilter === pos ? 'active' : ''}`}
                   >
-                    <div className="roadmap-badge-row">
-                      <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.05em', color: 'var(--text-muted)' }}>
-                        STAGE 0{idx + 1}
-                      </span>
-                      <span className={`badge ${phase.statusColor}`}>{phase.status}</span>
+                    {pos}
+                  </button>
+                ))}
+              </div>
+
+              {/* Players Grid */}
+              <div className="squad-grid">
+                {filteredSquad.map((player) => (
+                  <div key={player.number} className="player-card">
+                    <div className="player-top">
+                      <span className="player-number">#{player.number}</span>
+                      <span className="player-pos-badge">{player.position}</span>
                     </div>
 
-                    <h4 className="roadmap-phase-title">{phase.title}</h4>
-                    <p className="roadmap-desc">{phase.desc}</p>
-
-                    <div style={{ marginBottom: '1rem' }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
-                        Key Capabilities:
-                      </div>
-                      <ul className="roadmap-features">
-                        {phase.features.map((feat) => (
-                          <li key={feat} className="roadmap-feature-item">
-                            <CheckCircle2 size={15} color={idx === 0 ? '#10b981' : '#38bdf8'} />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
+                    <div className="player-name">{player.name}</div>
+                    <div className="player-nation">
+                      <span>{player.flag}</span> {player.nationality}
                     </div>
 
-                    <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)', marginTop: 'auto' }}>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600, marginBottom: '0.2rem' }}>
-                        NEXT STEP:
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '1rem', lineHeight: 1.4 }}>
+                      {player.highlight}
+                    </p>
+
+                    <div className="player-stats">
+                      <div>
+                        <span style={{ color: 'var(--text-muted)' }}>Apps: </span>
+                        <strong>{player.appearances}</strong>
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--text-primary)' }}>
-                        {phase.nextAction}
+                      <div>
+                        <span style={{ color: 'var(--text-muted)' }}>Goals: </span>
+                        <strong style={{ color: 'var(--celtic-gold)' }}>{player.goals}</strong>
                       </div>
                     </div>
                   </div>
@@ -588,279 +647,231 @@ jobs:
           </div>
         )}
 
-        {/* Tab 3: Diagnostics & Sandbox */}
-        {activeTab === 'diagnostics' && (
+        {/* Tab 3: Trophy Room & Lisbon 1967 */}
+        {activeTab === 'trophies' && (
           <div>
             <div className="card">
               <div className="card-header">
                 <div>
                   <h3 className="card-title">
-                    <Activity size={22} />
-                    Live Sandbox & Environment Diagnostics
+                    <Trophy className="text-celtic-gold" size={22} />
+                    The Celtic Trophy Room & Lisbon 1967
                   </h3>
                   <p className="card-subtitle">
-                    Probe runtime characteristics, test serverless API integration, and inspect security controls.
+                    Over 117 major trophies won in a storied history of glory and pride.
                   </p>
                 </div>
-                <span className="badge badge-azure">Runtime Probe</span>
+                <span className="badge badge-gold">117+ Major Honours</span>
               </div>
 
-              <div className="diagnostics-grid">
-                {/* Environment Table */}
-                <div style={{ background: 'var(--bg-secondary)', padding: '1.25rem', borderRadius: '0.75rem', border: '1px solid var(--border-subtle)' }}>
-                  <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Server size={16} /> Client Runtime Info
-                  </h4>
-                  <table className="diag-table">
-                    <tbody>
-                      <tr>
-                        <td>Current Host:</td>
-                        <td>{clientInfo.hostname}</td>
-                      </tr>
-                      <tr>
-                        <td>Platform Type:</td>
-                        <td>
-                          {clientInfo.isAzure ? (
-                            <span className="badge badge-success">Azure Static Web Apps</span>
-                          ) : (
-                            <span className="badge badge-amber">Local / Preview Host</span>
-                          )}
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>Protocol:</td>
-                        <td>{clientInfo.protocol}</td>
-                      </tr>
-                      <tr>
-                        <td>SPA Routing:</td>
-                        <td>Active (HTML5 pushState)</td>
-                      </tr>
-                      <tr>
-                        <td>Local Time:</td>
-                        <td>{clientInfo.time}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                {/* API Probe Box */}
-                <div className="api-tester">
-                  <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Cpu size={16} /> Serverless Function Probe
-                  </h4>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
-                    Ping the serverless backend endpoint at <code>/api/status</code> to verify Azure Functions integration.
-                  </p>
-
-                  <div className="api-tester-controls">
-                    <button
-                      onClick={testApi}
-                      disabled={apiLoading}
-                      className="btn btn-primary"
-                      style={{ fontSize: '0.8rem', padding: '0.45rem 0.9rem' }}
-                    >
-                      {apiLoading ? <RefreshCw className="animate-spin" size={14} /> : <Zap size={14} />}
-                      <span>{apiLoading ? 'Testing...' : 'Ping /api/status'}</span>
-                    </button>
-
-                    <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', cursor: 'pointer', color: 'var(--text-secondary)' }}>
-                      <input
-                        type="checkbox"
-                        checked={useSimulation}
-                        onChange={(e) => setUseSimulation(e.target.checked)}
-                      />
-                      <span>Simulate Azure Function response</span>
-                    </label>
+              {/* Trophy Grid */}
+              <div className="trophies-grid">
+                {/* Lisbon Lions European Cup */}
+                <div className="trophy-card featured">
+                  <div className="trophy-icon-wrap">
+                    <Trophy size={28} />
                   </div>
+                  <div className="trophy-count">1967</div>
+                  <div className="trophy-title">European Cup (Champions League)</div>
+                  <p className="trophy-desc">
+                    The Lisbon Lions defeated Helenio Herrera's Inter Milan 2-1 on May 25, 1967 in Lisbon. 
+                    Every single member of the squad was born within 30 miles of Celtic Park.
+                  </p>
+                </div>
 
-                  {apiResponse && (
-                    <div style={{ background: '#070a10', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)', fontSize: '0.78rem' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>
-                        <span>Status: <strong style={{ color: apiResponse.status === 200 ? '#34d399' : '#fbbf24' }}>{apiResponse.status}</strong></span>
-                        <span>Source: {apiResponse.source}</span>
-                      </div>
-                      <pre style={{ margin: 0, padding: 0, background: 'transparent', fontSize: '0.75rem' }}>
-                        {JSON.stringify(apiResponse, null, 2)}
-                      </pre>
-                    </div>
-                  )}
+                {/* League Championships */}
+                <div className="trophy-card">
+                  <div className="trophy-icon-wrap">
+                    <Award size={28} />
+                  </div>
+                  <div className="trophy-count">54</div>
+                  <div className="trophy-title">Scottish League Championships</div>
+                  <p className="trophy-desc">
+                    Including iconic Nine-In-A-Row streaks (1965–1974 and 2011–2020).
+                  </p>
+                </div>
+
+                {/* Scottish Cups */}
+                <div className="trophy-card">
+                  <div className="trophy-icon-wrap">
+                    <Trophy size={28} />
+                  </div>
+                  <div className="trophy-count">42</div>
+                  <div className="trophy-title">Scottish Cups</div>
+                  <p className="trophy-desc">
+                    All-time world record holders in the world's oldest national football trophy.
+                  </p>
+                </div>
+
+                {/* Scottish League Cups */}
+                <div className="trophy-card">
+                  <div className="trophy-icon-wrap">
+                    <Award size={28} />
+                  </div>
+                  <div className="trophy-count">21</div>
+                  <div className="trophy-title">Scottish League Cups</div>
+                  <p className="trophy-desc">
+                    Decades of dominance with thrilling final victories at Hampden Park.
+                  </p>
                 </div>
               </div>
 
-              {/* Security Headers Box */}
-              <div style={{ marginTop: '1.5rem', background: 'var(--bg-secondary)', padding: '1.25rem', borderRadius: '0.75rem', border: '1px solid var(--border-subtle)' }}>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Shield size={16} /> Security Headers (Defined in staticwebapp.config.json)
+              {/* The Lisbon Lions Legend */}
+              <div style={{ marginTop: '2rem', background: 'var(--bg-secondary)', padding: '1.5rem', borderRadius: '0.85rem', border: '1px solid var(--border-subtle)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
+                  <Sparkles size={20} color="#ffd700" />
+                  <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--celtic-gold)' }}>
+                    The Lisbon Lions: Immortalized Forever
+                  </h4>
+                </div>
+                <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1rem' }}>
+                  On May 25, 1967, Jock Stein guided Celtic to a 2-1 victory over Inter Milan in Lisbon's Estádio Nacional. 
+                  Tommy Gemmell and Stevie Chalmers scored the historic goals. Celtic became the <strong>first British club 
+                  to win the European Cup</strong>, completing a quintuple of trophies that season (European Cup, League, 
+                  Scottish Cup, League Cup, and Glasgow Cup), scoring 196 goals across all competitions!
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', fontSize: '0.8rem', color: 'var(--celtic-gold)' }}>
+                  <span>Ronnie Simpson</span> • 
+                  <span>Jim Craig</span> • 
+                  <span>Tommy Gemmell</span> • 
+                  <span>Bobby Murdoch</span> • 
+                  <span>Billy McNeill (C)</span> • 
+                  <span>John Clark</span> • 
+                  <span>Jimmy Johnstone</span> • 
+                  <span>Willie Wallace</span> • 
+                  <span>Stevie Chalmers</span> • 
+                  <span>Bertie Auld</span> • 
+                  <span>Bobby Lennox</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Tab 4: Songs & Anthems */}
+        {activeTab === 'chants' && (
+          <div>
+            <div className="card">
+              <div className="card-header">
+                <div>
+                  <h3 className="card-title">
+                    <Music className="text-celtic-gold" size={22} />
+                    Songs & Anthems of Paradise
+                  </h3>
+                  <p className="card-subtitle">
+                    The legendary soundtrack of Celtic Park — click each song to reveal full lyrics.
+                  </p>
+                </div>
+                <span className="badge badge-celtic">4 Terraces Anthems</span>
+              </div>
+
+              {songsData.map((song) => {
+                const isExpanded = expandedSong === song.id;
+                return (
+                  <div key={song.id} className="song-card">
+                    <div
+                      onClick={() => setExpandedSong(isExpanded ? null : song.id)}
+                      className="song-header"
+                    >
+                      <div>
+                        <div className="song-title">
+                          <Music size={17} />
+                          <span>{song.title}</span>
+                        </div>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
+                          {song.desc}
+                        </div>
+                      </div>
+                      <button className="copy-btn" style={{ padding: '0.4rem 0.6rem' }}>
+                        {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                      </button>
+                    </div>
+
+                    {isExpanded && (
+                      <div className="song-lyrics">
+                        {song.lyrics}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Tab 5: Azure CI/CD Automation & Matchday API */}
+        {activeTab === 'pipeline' && (
+          <div>
+            <div className="card">
+              <div className="card-header">
+                <div>
+                  <h3 className="card-title">
+                    <Cloud className="text-celtic-gold" size={22} />
+                    Azure Static Web Apps & GitHub Actions Automation
+                  </h3>
+                  <p className="card-subtitle">
+                    How this Celtic FC Fan Hub is continuously built and deployed to Microsoft Azure.
+                  </p>
+                </div>
+                <div className="pipeline-status-badge">
+                  <CheckCircle2 size={16} />
+                  <span>CI/CD Pipeline Automated</span>
+                </div>
+              </div>
+
+              {/* Automation Explainer */}
+              <div style={{ background: 'var(--bg-secondary)', padding: '1.25rem', borderRadius: '0.75rem', border: '1px solid var(--border-subtle)', marginBottom: '1.5rem' }}>
+                <h4 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--celtic-gold)', marginBottom: '0.5rem' }}>
+                  Automation in Action: Seamless Content Transformation
+                </h4>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                  You just requested changing the entire objective of this project to a Celtic FC Fan Hub. 
+                  When this commit is pushed to GitHub, the <code>.github/workflows/azure-static-web-apps.yml</code> 
+                  workflow automatically triggers:
+                </p>
+                <ol style={{ paddingLeft: '1.25rem', marginTop: '0.5rem', fontSize: '0.82rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                  <li><strong>Checks out repository:</strong> Pulls latest code from GitHub.</li>
+                  <li><strong>Lints & compiles:</strong> Runs <code>npm run lint</code> and <code>npm run build</code> into <code>dist/</code>.</li>
+                  <li><strong>Packages serverless API:</strong> Discovers functions in <code>api/</code>.</li>
+                  <li><strong>Deploys to Azure SWA:</strong> Uploads assets to Microsoft Anycast Edge CDN nodes globally with zero downtime.</li>
+                </ol>
+              </div>
+
+              {/* Matchday API Serverless Tester */}
+              <div style={{ background: 'var(--bg-secondary)', padding: '1.25rem', borderRadius: '0.75rem', border: '1px solid var(--border-subtle)' }}>
+                <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#38bdf8', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <Zap size={16} /> Serverless Function Probe: /api/status
                 </h4>
                 <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
-                  Azure Static Web Apps injects these HTTP response headers globally on all responses to harden your web app against attacks.
+                  Test the Azure Functions serverless backend that powers dynamic matchday data for the Celtic Fan Hub.
                 </p>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.75rem' }}>
-                  <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)' }}>
-                    <div style={{ fontWeight: 600, fontSize: '0.8rem', color: '#38bdf8', marginBottom: '0.25rem' }}>
-                      Content-Security-Policy (CSP)
-                    </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                      Restricts resource loading to approved origins, preventing Cross-Site Scripting (XSS).
-                    </div>
-                  </div>
-
-                  <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)' }}>
-                    <div style={{ fontWeight: 600, fontSize: '0.8rem', color: '#38bdf8', marginBottom: '0.25rem' }}>
-                      X-Frame-Options: DENY
-                    </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                      Prevents framing inside iframes, completely mitigating clickjacking attacks.
-                    </div>
-                  </div>
-
-                  <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)' }}>
-                    <div style={{ fontWeight: 600, fontSize: '0.8rem', color: '#38bdf8', marginBottom: '0.25rem' }}>
-                      Strict-Transport-Security (HSTS)
-                    </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                      Forces browsers to communicate exclusively over encrypted HTTPS connections.
-                    </div>
-                  </div>
-
-                  <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)' }}>
-                    <div style={{ fontWeight: 600, fontSize: '0.8rem', color: '#38bdf8', marginBottom: '0.25rem' }}>
-                      X-Content-Type-Options: nosniff
-                    </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                      Prevents browser MIME-type sniffing of uploaded files and script content.
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Tab 4: Azure Setup Walkthrough */}
-        {activeTab === 'guide' && (
-          <div>
-            <div className="card">
-              <div className="card-header">
-                <div>
-                  <h3 className="card-title">
-                    <Terminal size={22} />
-                    Azure Static Web Apps Deployment Walkthrough
-                  </h3>
-                  <p className="card-subtitle">
-                    Follow these step-by-step instructions to connect this GitHub repository to Azure and establish the deployment pipeline.
-                  </p>
-                </div>
-                <span className="badge badge-azure">Setup Guide</span>
-              </div>
-
-              <div className="guide-steps">
-                {/* Step 1 */}
-                <div className="guide-step">
-                  <div className="guide-step-num">1</div>
-                  <div className="guide-step-body">
-                    <h4 className="guide-step-title">Push this Repository to GitHub</h4>
-                    <p className="guide-step-text">
-                      Make sure your code is committed and pushed to your GitHub repository (<code>Open-Source-Ciso/my-public-test-site</code>).
-                      The default branch should be <code>main</code>.
-                    </p>
-                  </div>
+                <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', marginBottom: '1rem' }}>
+                  <button
+                    onClick={testMatchdayApi}
+                    disabled={apiLoading}
+                    className="btn btn-celtic"
+                    style={{ fontSize: '0.8rem', padding: '0.45rem 1rem' }}
+                  >
+                    <Zap size={14} />
+                    <span>{apiLoading ? 'Invoking Serverless...' : 'Test Matchday API'}</span>
+                  </button>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    Endpoint: <code>/api/status</code> (Zero-CORS SWA Proxy)
+                  </span>
                 </div>
 
-                {/* Step 2 */}
-                <div className="guide-step">
-                  <div className="guide-step-num">2</div>
-                  <div className="guide-step-body">
-                    <h4 className="guide-step-title">Create the Static Web App Resource in Azure</h4>
-                    <p className="guide-step-text">
-                      Sign in to the <a href="https://portal.azure.com" target="_blank" rel="noreferrer" style={{ color: '#38bdf8' }}>Azure Portal</a> and navigate to <strong>Static Web Apps</strong>:
-                    </p>
-                    <div style={{ background: 'var(--bg-secondary)', padding: '1rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)', margin: '0.75rem 0', fontSize: '0.85rem' }}>
-                      <p><strong>1. Click:</strong> "+ Create" &gt; "Static Web App"</p>
-                      <p><strong>2. Subscription & Resource Group:</strong> Select your subscription and create or pick a resource group (e.g., <code>rg-cloud-learning</code>).</p>
-                      <p><strong>3. Name:</strong> e.g., <code>my-test-site</code></p>
-                      <p><strong>4. Plan type:</strong> Select <strong>Free</strong> (generous free tier: custom domains, free SSL, 100GB bandwidth, staging environments).</p>
-                      <p><strong>5. Deployment details:</strong> Choose <strong>GitHub</strong>, sign in, and select:</p>
-                      <ul style={{ paddingLeft: '1.25rem', marginTop: '0.35rem', color: 'var(--text-secondary)' }}>
-                        <li>Organization: <code>Open-Source-Ciso</code></li>
-                        <li>Repository: <code>my-public-test-site</code></li>
-                        <li>Branch: <code>main</code></li>
-                      </ul>
+                {apiResponse && (
+                  <div style={{ background: '#030b06', padding: '0.85rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+                      <span>Status: <strong style={{ color: '#34d399' }}>{apiResponse.status}</strong></span>
+                      <span>Source: {apiResponse.source}</span>
                     </div>
+                    <pre style={{ margin: 0, padding: 0, background: 'transparent', fontSize: '0.75rem', color: '#b2dec7' }}>
+                      {JSON.stringify(apiResponse, null, 2)}
+                    </pre>
                   </div>
-                </div>
-
-                {/* Step 3 */}
-                <div className="guide-step">
-                  <div className="guide-step-num">3</div>
-                  <div className="guide-step-body">
-                    <h4 className="guide-step-title">Configure Build Presets</h4>
-                    <p className="guide-step-text">
-                      In the Azure portal creation wizard under <strong>Build Details</strong>, select <strong>Custom</strong> and configure:
-                    </p>
-                    <div style={{ background: 'var(--bg-secondary)', padding: '1rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)', margin: '0.75rem 0', fontSize: '0.82rem', fontFamily: 'var(--font-mono)' }}>
-                      <div>App location: <strong>/</strong></div>
-                      <div>Api location: <strong>api</strong> (or leave blank if testing frontend only first)</div>
-                      <div>Output location: <strong>dist</strong></div>
-                    </div>
-                    <p className="guide-step-text">
-                      Click <strong>Review + Create</strong>. Azure will automatically generate the deployment token and commit the GitHub Actions workflow!
-                    </p>
-                  </div>
-                </div>
-
-                {/* Step 4 */}
-                <div className="guide-step">
-                  <div className="guide-step-num">4</div>
-                  <div className="guide-step-body">
-                    <h4 className="guide-step-title">Watch the Deployment Pipeline in GitHub Actions</h4>
-                    <p className="guide-step-text">
-                      Go to the <strong>Actions</strong> tab in your GitHub repository. You will see the workflow running:
-                    </p>
-                    <ul style={{ paddingLeft: '1.25rem', margin: '0.5rem 0', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                      <li>Checks out repository code</li>
-                      <li>Installs dependencies with <code>npm ci</code></li>
-                      <li>Executes <code>npm run build</code> into <code>dist/</code></li>
-                      <li>Deploys to Azure Static Web Apps edge network</li>
-                      <li>Outputs your live URL (e.g., <code>https://ashy-sea-0abc123.azurestaticapps.net</code>)</li>
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Step 5 */}
-                <div className="guide-step">
-                  <div className="guide-step-num">5</div>
-                  <div className="guide-step-body">
-                    <h4 className="guide-step-title">Test PR Preview Environments</h4>
-                    <p className="guide-step-text">
-                      To see the power of Azure Static Web Apps:
-                    </p>
-                    <div style={{ background: 'var(--bg-secondary)', padding: '1rem', borderRadius: '0.5rem', border: '1px solid var(--border-subtle)', margin: '0.75rem 0', fontSize: '0.85rem' }}>
-                      <p>1. Create a new branch: <code>git checkout -b feature/test-change</code></p>
-                      <p>2. Make a visible change in <code>src/App.tsx</code>, commit, and push.</p>
-                      <p>3. Open a Pull Request into <code>main</code> on GitHub.</p>
-                      <p>4. The GitHub Action will run and post a bot comment with a <strong>unique Staging URL</strong> just for that PR!</p>
-                      <p>5. When you merge or close the PR, Azure automatically deletes the staging environment.</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Step 6 */}
-                <div className="guide-step">
-                  <div className="guide-step-num">6</div>
-                  <div className="guide-step-body">
-                    <h4 className="guide-step-title">Local Testing with Azure Static Web Apps CLI (Optional)</h4>
-                    <p className="guide-step-text">
-                      You can emulate the full Azure Static Web Apps environment locally (including authentication and serverless functions):
-                    </p>
-                    <div className="code-block" style={{ margin: '0.75rem 0' }}>
-                      <pre>npm install -g @azure/static-web-apps-cli
-# Start Vite dev server and SWA emulator proxy together:
-swa start http://localhost:5173 --api-location api --run "npm run dev"</pre>
-                    </div>
-                  </div>
-                </div>
+                )}
               </div>
             </div>
           </div>
@@ -871,25 +882,19 @@ swa start http://localhost:5173 --api-location api --run "npm run dev"</pre>
       <footer className="footer">
         <div className="container footer-inner">
           <div>
-            <div style={{ fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
-              Azure Cloud Sandbox
+            <div style={{ fontWeight: 800, color: 'var(--celtic-gold)', marginBottom: '0.25rem', fontSize: '1rem' }}>
+              The Celtic Way | Celtic FC Fan Hub
             </div>
-            <div>Built with Cursor • GitHub Actions CI/CD • Azure Static Web Apps</div>
+            <div>A Club Like No Other • Est. 1887 • Celtic Park, Glasgow G40 3RE</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+              Deployed with GitHub Actions to Microsoft Azure Static Web Apps
+            </div>
           </div>
 
           <div className="footer-links">
-            <a href="https://learn.microsoft.com/azure/static-web-apps/" target="_blank" rel="noreferrer">
-              Azure SWA Docs
-            </a>
-            <a href="https://docs.github.com/actions" target="_blank" rel="noreferrer">
-              GitHub Actions
-            </a>
-            <a href="https://vite.dev" target="_blank" rel="noreferrer">
-              Vite
-            </a>
-            <a href="https://github.com/Open-Source-Ciso/my-public-test-site" target="_blank" rel="noreferrer">
-              Repository
-            </a>
+            <a href="https://www.celticfc.com" target="_blank" rel="noreferrer">Official Club Site</a>
+            <a href="https://learn.microsoft.com/azure/static-web-apps/" target="_blank" rel="noreferrer">Azure SWA</a>
+            <a href="https://github.com/Open-Source-Ciso/my-public-test-site" target="_blank" rel="noreferrer">GitHub Repo</a>
           </div>
         </div>
       </footer>
