@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <circle cx="32" cy="32" r="30" fill="#018749" stroke="#FFD700" stroke-width="2.5"/>
-  <circle cx="32" cy="32" r="26" fill="#018749" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <!-- Four-leaf clover -->
-  <g fill="#FFFFFF" transform="translate(32,30)">
-    <circle cx="-7" cy="-7" r="7"/>
-    <circle cx="7" cy="-7" r="7"/>
-    <circle cx="-7" cy="7" r="7"/>
-    <circle cx="7" cy="7" r="7"/>
-    <path d="M0,0 Q2,12 8,16 Q4,17 0,8 Z" fill="#FFD700"/>
-  </g>
+  <!-- Outer Shield -->
+  <path d="M32 4L10 14V30C10 44 19.5 56 32 60C44.5 56 54 44 54 30V14L32 4Z" fill="#080C14" stroke="#00E5FF" stroke-width="2.5"/>
+  <!-- Inner Shield Accent -->
+  <path d="M32 9L15 17V30C15 41.5 22.5 51.5 32 55C41.5 51.5 49 41.5 49 30V17L32 9Z" fill="#0D1B2A" stroke="#0078D4" stroke-width="1.5"/>
+  <!-- Open Source / Terminal Node Branching Symbol -->
+  <circle cx="32" cy="24" r="4" fill="#00E5FF"/>
+  <circle cx="23" cy="38" r="3.5" fill="#38BDF8"/>
+  <circle cx="41" cy="38" r="3.5" fill="#38BDF8"/>
+  <path d="M32 28V33M32 33L24 36M32 33L40 36" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
 </svg>

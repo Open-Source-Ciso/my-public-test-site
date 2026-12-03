@@ -1,8 +1,8 @@
 {
-  "name": "celtic-fc-fan-hub",
+  "name": "the-open-source-ciso",
   "private": true,
   "version": "1.0.0",
-  "description": "The Celtic Way - Celtic FC Fan Hub, Matchday Centre, and Azure Static Web Apps testbed",
+  "description": "The Open Source CISO - Securing Your Digital World. Executive advisory, cyber risk governance, and Azure Static Web Apps cloud hosting.",
   "type": "module",
   "scripts": {
     "dev": "vite",

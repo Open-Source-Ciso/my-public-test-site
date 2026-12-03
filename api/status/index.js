@@ -1,5 +1,5 @@
 module.exports = async function (context, req) {
-  context.log('Celtic FC Fan Hub API invoked from: ' + (req.headers['x-forwarded-for'] || 'local'));
+  context.log('The Open Source CISO API probe invoked from: ' + (req.headers['x-forwarded-for'] || 'local'));
 
   context.res = {
     status: 200,
@@ -8,31 +8,26 @@ module.exports = async function (context, req) {
     },
     body: {
       status: 'online',
-      club: 'Celtic Football Club',
-      motto: 'A Club Like No Other — Est. 1887',
-      stadium: {
-        name: 'Celtic Park (Paradise)',
-        location: 'Parkhead, Glasgow, Scotland',
-        capacity: 60411
+      brand: 'The Open Source CISO',
+      motto: 'Securing Your Digital World',
+      domain: 'www.opensourceciso.com',
+      advisoryPillars: [
+        'Cybersecurity Strategy',
+        'Cyber Risk Management',
+        'Incident Response & Readiness',
+        'Security Operations',
+        'Cybersecurity Awareness and Training',
+        'Vendor and Third-Party Risk Management',
+        'Reporting and Metrics'
+      ],
+      cloudArchitecture: {
+        hosting: 'Azure Static Web Apps',
+        cdn: 'Microsoft Anycast Global Edge',
+        serverlessRuntime: 'Azure Functions v4 (Node.js)',
+        cicd: 'GitHub Actions Automated Pipeline',
+        zeroCorsProxy: true
       },
-      nextFixture: {
-        opponent: 'Aberdeen FC',
-        competition: 'Scottish Premiership',
-        venue: 'Celtic Park (Home)',
-        kickoff: 'Saturday, 15:00 GMT'
-      },
-      honours: {
-        europeanCup: 1967,
-        leagueTitles: 54,
-        scottishCups: 42,
-        leagueCups: 21
-      },
-      serverless: {
-        runtime: 'Azure Functions v4 (Node.js)',
-        cloudPlatform: 'Azure Static Web Apps',
-        timestamp: new Date().toISOString(),
-        method: req.method
-      }
+      timestamp: new Date().toISOString()
     }
   };
 };
