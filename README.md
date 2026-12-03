@@ -1,4 +1,4 @@
-# The Celtic Way | Celtic FC Fan Hub
+# The Open Source CISO | Securing Your Digital World
 
 [![Azure Static Web Apps CI/CD](https://github.com/Open-Source-Ciso/my-public-test-site/actions/workflows/azure-static-web-apps.yml/badge.svg)](https://github.com/Open-Source-Ciso/my-public-test-site/actions/workflows/azure-static-web-apps.yml)
 [![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?logo=vite&logoColor=white)](https://vite.dev)
@@ -6,44 +6,48 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-7.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Azure SWA](https://img.shields.io/badge/Azure-Static%20Web%20Apps-0078D4?logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/azure/static-web-apps/)
 
-> *"A Club Like No Other — Founded in 1887 by Brother Walfrid in Glasgow's East End."*
+> *"The Open Source CISO embraces the principles of open source — such as transparency, collaboration, and community involvement — to enhance security practices within an organisation."*
 
-Welcome to **The Celtic Way**, a modern digital fan hub and matchday centre celebrating Glasgow Celtic Football Club. Built in **Cursor**, managed via **GitHub**, and continuously deployed to **Microsoft Azure Static Web Apps** through **GitHub Actions**.
-
-This project proves and exercises automated CI/CD workflows by transforming from an initial cloud sandbox into a rich, interactive Celtic FC community platform.
+The official modern web platform for **The Open Source CISO** ([www.opensourceciso.com](https://www.opensourceciso.com)), designed in **Cursor**, managed via **GitHub**, and continuously deployed to **Microsoft Azure Static Web Apps** with automated **GitHub Actions CI/CD**.
 
 ---
 
-## Fan Hub Features
+## Azure Static Web Apps Suitability Assessment
 
-### 1. Matchday Centre & Form Guide
-- **Upcoming Fixture Tracking**: Live fixture details for clashes at Celtic Park ("Paradise") with opponent, competition, and kick-off times.
-- **Form Guide**: Real-time tracking of recent domestic and European performances with goalscorers.
-- **Interactive Fan Poll**: Vote for Player of the Month with live percentage breakdowns.
+### Executive Verdict: Strongly Recommended for Production Migration
 
-### 2. First Team Squad Explorer
-- Comprehensive 2024/2025 first team squad database managed by Brendan Rodgers.
-- Filter by position: Goalkeepers, Defenders, Midfielders, and Forwards.
-- Player cards displaying jersey numbers, nationality flags, appearances, goals, and key tactical highlights.
+The existing website at `www.opensourceciso.com` was originally built using **GoDaddy Website Builder**. Migrating to **Azure Static Web Apps (SWA)** represents a substantial upgrade across all dimensions:
 
-### 3. Trophy Room & Lisbon Lions 1967
-- **The Lisbon Lions (1967)**: Commemorating the legendary side who defeated Inter Milan 2-1 on May 25, 1967, becoming the first British club to lift the European Cup. All 11 players were born within 30 miles of Celtic Park.
-- **54 Scottish League Championships**: Including Nine-In-A-Row streaks (1965–1974 & 2011–2020).
-- **42 Scottish Cups**: All-time national record holders.
-- **21 Scottish League Cups**.
-- **The Quadruple Treble**: 12 consecutive domestic trophies won between 2016 and 2020.
+| Dimension | GoDaddy Website Builder (Current) | Azure Static Web Apps (Target) | Why It Matters for a CISO |
+|---|---|---|---|
+| **Security Posture** | No granular header controls; opaque third-party tracking scripts and cookie banners. | Strict `staticwebapp.config.json` enforcing **CSP**, **HSTS**, **X-Frame-Options: DENY**, and **nosniff**. | Directly reinforces the credibility and security-first authority of an executive CISO brand. |
+| **Global Performance** | Shared hosting with single-region origin. | Distributed globally on **Microsoft Anycast Edge CDN** nodes. | Sub-second load times worldwide with high availability and DDoS mitigation. |
+| **Hosting Cost** | Recurring monthly/annual hosting subscription. | **$0/month (Free Tier)** includes 100 GB/month bandwidth, custom domains, and free SSL. | Eliminates unnecessary hosting costs while providing enterprise cloud backing. |
+| **Custom Domain & SSL** | Domain renewals tied to proprietary registrar tools. | Native custom domain mapping (`www.opensourceciso.com`) with **auto-renewing free SSL**. | Zero SSL expiration risks with automated certificate management. |
+| **Workflow & Agility** | Proprietary drag-and-drop editor with no version control. | **GitOps CI/CD**: every push to `main` deploys via GitHub Actions; PRs get isolated preview environments. | Changes are auditable, version-controlled, reviewable, and testable before production release. |
+| **Serverless Extensibility** | Requires third-party forms and subscription plugins. | Integrated **Azure Functions v4** backend (`/api/status`, `/api/contact`, `/api/newsletter`) with zero CORS. | Full control over lead capture data, GDPR compliance, and backend integrations. |
 
-### 4. Songs & Anthems of Paradise
-- Dedicated terrace anthems with full lyrics:
-  - *You'll Never Walk Alone*
-  - *The Celtic Song (Hail! Hail! The Celts are here)*
-  - *In the Heat of Lisbon*
-  - *The Willie Maley Song*
+---
 
-### 5. Serverless Matchday API (`/api/status`)
-- Powered by **Azure Functions v4 (Node.js 22 LTS)**.
-- Proxied automatically through Azure Static Web Apps with zero-CORS requirements.
-- Returns live matchday telemetry, stadium status, and fixture metadata.
+## Core Advisory Offerings
+
+The Open Source CISO delivers pragmatic, business-aligned cybersecurity advisory across 7 core pillars:
+
+1. **Cybersecurity Strategy**: Assisting in the development of your cybersecurity strategy, aligned with your company goals, industry standards, and executive risk tolerance.
+2. **Cyber Risk Management**: Designing a cyber risk management function capable of effectively supporting business operations, establishing quantitative risk frameworks, and prioritizing investments.
+3. **Incident Response & Readiness**: Designing incident response plans and associated procedures for efficient handling of security incidents, breach containment, forensics coordination, and tabletop simulations.
+4. **Security Operations (SecOps)**: Establishing baseline requirements and architecture for effective continuous security operations, detection engineering, and telemetry integration.
+5. **Cybersecurity Awareness and Training**: Designing cyber security awareness programmes that are fit for your organisational culture, empowering staff as a proactive human defense layer.
+6. **Vendor and Third-Party Risk Management (TPRM)**: Developing strategy, due-diligence criteria, and automated assessment processes to reduce the systemic impact of third-party supply chain risks.
+7. **Reporting and Metrics**: Defining actionable Key Risk Indicators (KRIs) and Key Performance Indicators (KPIs) which add demonstrable business value and empower board-level decision making.
+
+---
+
+## The Open Source CISO Philosophy
+
+- **The Open Source Concept**: Collaborative approach to software development emphasizing transparency, community participation, and freedom of inspection.
+- **The Role of the CISO**: Strategic executive managing enterprise information security risk and governance amidst rapidly evolving threats.
+- **The Synthesis**: Leveraging the collective intelligence of the global cybersecurity community, contributing to open security projects, and replacing vendor opacity with pragmatic, auditable defense.
 
 ---
 
@@ -52,25 +56,17 @@ This project proves and exercises automated CI/CD workflows by transforming from
 ```
  ┌──────────────────────┐       ┌─────────────────┐       ┌────────────────────────┐       ┌───────────────────────────┐
  │      Cursor IDE      │ ────> │  GitHub Repo    │ ────> │ GitHub Actions CI/CD   │ ────> │ Azure Static Web Apps     │
- │ (Edit Celtic Fan Hub)│  git  │  (main / PRs)   │ push  │ (Lint, Build, Deploy)  │       │ (Global Anycast Edge CDN) │
+ │ (Open Source CISO)   │  git  │  (main / PRs)   │ push  │ (Lint, Build, Deploy)  │       │ (Global Anycast Edge CDN) │
  └──────────────────────┘ push  └─────────────────┘       └────────────────────────┘       └─────────────┬─────────────┘
                                                                                                          │
                                                                ┌─────────────────────────────────────────┴─────────────────────────────────────────┐
                                                                │                                                                                   │
                                                   ┌────────────▼────────────┐                                                         ┌────────────▼────────────┐
-                                                  │   Fan Hub Frontend SPA  │                                                         │   Serverless Function   │
+                                                  │   Advisory Web Portal   │                                                         │   Serverless Backend    │
                                                   │ (Vite + React 19 + TS)  │                                                         │  (Azure Functions v4)   │
                                                   │         /dist           │                                                         │       /api/status       │
                                                   └─────────────────────────┘                                                         └─────────────────────────┘
 ```
-
-### Continuous Deployment Workflow
-
-Every push to the repository triggers the `.github/workflows/azure-static-web-apps.yml` pipeline:
-1. **Quality Checks**: Executes `npm ci`, `npm run lint` (Oxlint), and `npm run build` (TypeScript compilation + Vite bundler).
-2. **Artifact Packaging**: Bundles the static application into `dist/` and prepares the serverless backend in `api/`.
-3. **Deployment**: Uses `Azure/static-web-apps-deploy@v1` to publish updates to Microsoft Azure.
-4. **Staging Slots**: Pull requests automatically receive their own isolated preview environment URLs!
 
 ---
 
@@ -79,18 +75,18 @@ Every push to the repository triggers the `.github/workflows/azure-static-web-ap
 ```
 ├── .github/
 │   └── workflows/
-│       └── azure-static-web-apps.yml   # Automated GitHub Actions deployment workflow
+│       └── azure-static-web-apps.yml   # Automated GitHub Actions deployment pipeline
 ├── api/                                # Serverless backend (Azure Functions v4)
 │   ├── host.json                       # Functions runtime settings
 │   ├── package.json                    # API dependencies
 │   └── status/                         # /api/status HTTP endpoint
 │       ├── function.json               # Trigger binding configuration
-│       └── index.js                    # Serverless matchday handler
+│       └── index.js                    # Serverless advisory probe handler
 ├── public/
-│   └── favicon.svg                     # Celtic 4-leaf clover vector icon
+│   └── favicon.svg                     # Cybersecurity shield & open-source node vector icon
 ├── src/                                # Frontend application (Vite + React 19 + TypeScript)
-│   ├── App.tsx                         # Celtic FC Fan Hub main application
-│   ├── index.css                       # Celtic Green, White & Gold design system
+│   ├── App.tsx                         # The Open Source CISO application & interactive tabs
+│   ├── index.css                       # Modern cyber dark design system
 │   └── main.tsx                        # Application mount entrypoint
 ├── index.html                          # HTML shell with Google Fonts & metadata
 ├── staticwebapp.config.json            # Azure SWA routing & CSP security headers
@@ -110,7 +106,7 @@ npm install
 # 2. Start Vite development server
 npm run dev
 
-# 3. Test production build
+# 3. Test production build & lint
 npm run lint
 npm run build
 
@@ -121,29 +117,14 @@ swa start http://localhost:5173 --api-location api --run "npm run dev"
 
 ---
 
-## Azure Static Web Apps Deployment Setup
+## Custom Domain Setup (`www.opensourceciso.com` on Azure)
 
-1. Create a **Static Web App** in the [Azure Portal](https://portal.azure.com) on the **Free** tier.
-2. Link your GitHub account and select repository `Open-Source-Ciso/my-public-test-site` and branch `main`.
-3. Build preset configurations:
-   - **App location**: `/`
-   - **Api location**: `api`
-   - **Output location**: `dist`
-4. Azure automatically generates the `AZURE_STATIC_WEB_APPS_API_TOKEN` secret in GitHub.
-5. All future git pushes will build and deploy automatically to your live Azure domain!
+When ready to point your live domain to Azure Static Web Apps:
 
----
-
-## Honours & Pedigree
-
-| Honour | Total | Notable Years |
-|---|---|---|
-| **European Cup (Champions League)** | **1** | **1967 (Lisbon Lions)** |
-| **Scottish League Championship** | **54** | 1893 to 2024 (9-in-a-row: 1966–1974, 2012–2020) |
-| **Scottish Cup** | **42** | Record Holders (1892 to 2024) |
-| **Scottish League Cup** | **21** | 1957 (7-1 vs Rangers) to 2023 |
-| **Quadruple Treble** | **4** | 2016-17, 2017-18, 2018-19, 2019-20 (Historic World First) |
-
----
-
-*Hail Hail! Mon the Hoops!*
+1. Open your Static Web App in the [Azure Portal](https://portal.azure.com).
+2. Go to **Settings > Custom domains**.
+3. Click **+ Add > Custom domain on other DNS**.
+4. Enter `www.opensourceciso.com`.
+5. In your DNS provider (GoDaddy or Cloudflare):
+   - Add a **CNAME** record: `www` pointing to `<your-app-name>.azurestaticapps.net`.
+6. Azure will automatically validate the CNAME and provision a **free, auto-renewing SSL certificate**.
