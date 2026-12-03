@@ -1,4 +1,4 @@
-# Azure Cloud Sandbox & Deployment Pipeline
+# The Celtic Way | Celtic FC Fan Hub
 
 [![Azure Static Web Apps CI/CD](https://github.com/Open-Source-Ciso/my-public-test-site/actions/workflows/azure-static-web-apps.yml/badge.svg)](https://github.com/Open-Source-Ciso/my-public-test-site/actions/workflows/azure-static-web-apps.yml)
 [![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?logo=vite&logoColor=white)](https://vite.dev)
@@ -6,36 +6,71 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-7.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Azure SWA](https://img.shields.io/badge/Azure-Static%20Web%20Apps-0078D4?logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/azure/static-web-apps/)
 
-A hands-on cloud architecture and learning project designed in **Cursor**, versioned in **GitHub**, and automatically hosted on **Microsoft Azure** using **Azure Static Web Apps (SWA)** and **GitHub Actions**.
+> *"A Club Like No Other — Founded in 1887 by Brother Walfrid in Glasgow's East End."*
 
-This repository serves as both a functional, interactive testbed and a blueprint for exploring how modern cloud deployment pipelines work, before progressively adding more complex Azure cloud elements (serverless APIs, databases, authentication, and security monitoring).
+Welcome to **The Celtic Way**, a modern digital fan hub and matchday centre celebrating Glasgow Celtic Football Club. Built in **Cursor**, managed via **GitHub**, and continuously deployed to **Microsoft Azure Static Web Apps** through **GitHub Actions**.
+
+This project proves and exercises automated CI/CD workflows by transforming from an initial cloud sandbox into a rich, interactive Celtic FC community platform.
 
 ---
 
-## Architecture Overview
+## Fan Hub Features
+
+### 1. Matchday Centre & Form Guide
+- **Upcoming Fixture Tracking**: Live fixture details for clashes at Celtic Park ("Paradise") with opponent, competition, and kick-off times.
+- **Form Guide**: Real-time tracking of recent domestic and European performances with goalscorers.
+- **Interactive Fan Poll**: Vote for Player of the Month with live percentage breakdowns.
+
+### 2. First Team Squad Explorer
+- Comprehensive 2024/2025 first team squad database managed by Brendan Rodgers.
+- Filter by position: Goalkeepers, Defenders, Midfielders, and Forwards.
+- Player cards displaying jersey numbers, nationality flags, appearances, goals, and key tactical highlights.
+
+### 3. Trophy Room & Lisbon Lions 1967
+- **The Lisbon Lions (1967)**: Commemorating the legendary side who defeated Inter Milan 2-1 on May 25, 1967, becoming the first British club to lift the European Cup. All 11 players were born within 30 miles of Celtic Park.
+- **54 Scottish League Championships**: Including Nine-In-A-Row streaks (1965–1974 & 2011–2020).
+- **42 Scottish Cups**: All-time national record holders.
+- **21 Scottish League Cups**.
+- **The Quadruple Treble**: 12 consecutive domestic trophies won between 2016 and 2020.
+
+### 4. Songs & Anthems of Paradise
+- Dedicated terrace anthems with full lyrics:
+  - *You'll Never Walk Alone*
+  - *The Celtic Song (Hail! Hail! The Celts are here)*
+  - *In the Heat of Lisbon*
+  - *The Willie Maley Song*
+
+### 5. Serverless Matchday API (`/api/status`)
+- Powered by **Azure Functions v4 (Node.js 22 LTS)**.
+- Proxied automatically through Azure Static Web Apps with zero-CORS requirements.
+- Returns live matchday telemetry, stadium status, and fixture metadata.
+
+---
+
+## Technical Architecture & CI/CD Pipeline
 
 ```
- ┌────────────────┐       ┌─────────────────┐       ┌──────────────────────┐       ┌────────────────────────┐
- │   Cursor IDE   │ ────> │  GitHub Repo    │ ────> │ GitHub Actions CI/CD │ ────> │ Azure Static Web Apps  │
- │  (Local Dev)   │  git  │  (main / PRs)   │ push  │ (Build, Test, Deploy)│       │ (Global Edge Anycast)  │
- └────────────────┘ push  └─────────────────┘       └──────────────────────┘       └───────────┬────────────┘
-                                                                                               │
-                                                             ┌─────────────────────────────────┴─────────────────────────────────┐
-                                                             │                                                                   │
-                                                ┌────────────▼────────────┐                                         ┌────────────▼────────────┐
-                                                │   Static Web Frontend   │                                         │   Serverless Function   │
-                                                │ (Vite + React 19 SPA)   │                                         │   (Azure Functions v4)  │
-                                                │         /dist           │                                         │        /api/status      │
-                                                └─────────────────────────┘                                         └─────────────────────────┘
+ ┌──────────────────────┐       ┌─────────────────┐       ┌────────────────────────┐       ┌───────────────────────────┐
+ │      Cursor IDE      │ ────> │  GitHub Repo    │ ────> │ GitHub Actions CI/CD   │ ────> │ Azure Static Web Apps     │
+ │ (Edit Celtic Fan Hub)│  git  │  (main / PRs)   │ push  │ (Lint, Build, Deploy)  │       │ (Global Anycast Edge CDN) │
+ └──────────────────────┘ push  └─────────────────┘       └────────────────────────┘       └─────────────┬─────────────┘
+                                                                                                         │
+                                                               ┌─────────────────────────────────────────┴─────────────────────────────────────────┐
+                                                               │                                                                                   │
+                                                  ┌────────────▼────────────┐                                                         ┌────────────▼────────────┐
+                                                  │   Fan Hub Frontend SPA  │                                                         │   Serverless Function   │
+                                                  │ (Vite + React 19 + TS)  │                                                         │  (Azure Functions v4)   │
+                                                  │         /dist           │                                                         │       /api/status       │
+                                                  └─────────────────────────┘                                                         └─────────────────────────┘
 ```
 
-### Key Highlights
+### Continuous Deployment Workflow
 
-- **Automated CI/CD**: Every push to `main` deploys to production on Microsoft's global edge network.
-- **Pull Request Preview Environments**: Every PR automatically provisions an isolated staging environment with a unique URL, which tears down automatically when the PR is merged or closed.
-- **Serverless API Support**: Includes a ready-to-use `/api/status` Azure Functions v4 endpoint.
-- **Zero-CORS Same-Origin Routing**: Azure Static Web Apps proxies `/api/*` to the serverless function app seamlessly.
-- **Security-First Architecture**: Pre-configured with `staticwebapp.config.json` enforcing Content-Security-Policy (CSP), Strict-Transport-Security (HSTS), X-Frame-Options (DENY), and X-Content-Type-Options (nosniff).
+Every push to the repository triggers the `.github/workflows/azure-static-web-apps.yml` pipeline:
+1. **Quality Checks**: Executes `npm ci`, `npm run lint` (Oxlint), and `npm run build` (TypeScript compilation + Vite bundler).
+2. **Artifact Packaging**: Bundles the static application into `dist/` and prepares the serverless backend in `api/`.
+3. **Deployment**: Uses `Azure/static-web-apps-deploy@v1` to publish updates to Microsoft Azure.
+4. **Staging Slots**: Pull requests automatically receive their own isolated preview environment URLs!
 
 ---
 
@@ -44,137 +79,71 @@ This repository serves as both a functional, interactive testbed and a blueprint
 ```
 ├── .github/
 │   └── workflows/
-│       └── azure-static-web-apps.yml   # GitHub Actions automated build & deployment workflow
+│       └── azure-static-web-apps.yml   # Automated GitHub Actions deployment workflow
 ├── api/                                # Serverless backend (Azure Functions v4)
-│   ├── host.json                       # Functions runtime configuration
+│   ├── host.json                       # Functions runtime settings
 │   ├── package.json                    # API dependencies
-│   └── status/                         # /api/status HTTP Trigger endpoint
-│       ├── function.json               # Function trigger and binding config
-│       └── index.js                    # Serverless handler function
+│   └── status/                         # /api/status HTTP endpoint
+│       ├── function.json               # Trigger binding configuration
+│       └── index.js                    # Serverless matchday handler
 ├── public/
-│   └── favicon.svg                     # Cloud sandbox vector icon
+│   └── favicon.svg                     # Celtic 4-leaf clover vector icon
 ├── src/                                # Frontend application (Vite + React 19 + TypeScript)
-│   ├── App.tsx                         # Main interactive application & learning lab
-│   ├── index.css                       # Modern responsive CSS design system
+│   ├── App.tsx                         # Celtic FC Fan Hub main application
+│   ├── index.css                       # Celtic Green, White & Gold design system
 │   └── main.tsx                        # Application mount entrypoint
 ├── index.html                          # HTML shell with Google Fonts & metadata
-├── staticwebapp.config.json            # Azure SWA routing, fallback, and security headers
-├── package.json                        # Frontend dependencies & npm scripts
-├── tsconfig.json                       # TypeScript compiler configuration
+├── staticwebapp.config.json            # Azure SWA routing & CSP security headers
+├── package.json                        # Project dependencies & scripts
+├── tsconfig.json                       # TypeScript configuration
 └── vite.config.ts                      # Vite build configuration
 ```
 
 ---
 
-## Step-by-Step Azure Deployment Guide
-
-Follow these steps to deploy this repository to Azure in under 5 minutes:
-
-### Step 1: Create the Azure Static Web App Resource
-
-1. Sign in to the [Azure Portal](https://portal.azure.com).
-2. In the search bar at the top, type **Static Web Apps** and select it.
-3. Click **+ Create** (or **Create static web app**).
-4. Fill in the **Basics** tab:
-   - **Subscription**: Select your active Azure subscription.
-   - **Resource Group**: Select an existing resource group or click *Create new* (e.g., `rg-cloud-learning`).
-   - **Name**: Choose a name for your app (e.g., `azure-cloud-sandbox`).
-   - **Plan type**: Select **Free** (includes free SSL, custom domains, 100 GB bandwidth, and staging environments).
-   - **Region**: Select the region closest to you (e.g., `East US 2` or `West Europe`).
-
-### Step 2: Connect GitHub & Configure Build Details
-
-1. Under **Deployment details**:
-   - **Source**: Select **GitHub**.
-   - Click **Sign in with GitHub** and authorize Azure.
-   - **Organization**: Select `Open-Source-Ciso`.
-   - **Repository**: Select `my-public-test-site`.
-   - **Branch**: Select `main`.
-2. Under **Build Details**:
-   - **Build Presets**: Select **Custom**.
-   - **App location**: `/`
-   - **Api location**: `api`
-   - **Output location**: `dist`
-3. Click **Review + Create**, then click **Create**.
-
-### Step 3: Deployment Pipeline Activation
-
-Once Azure finishes creating the resource:
-1. Azure automatically commits the deployment secret (`AZURE_STATIC_WEB_APPS_API_TOKEN`) into your GitHub repository settings under **Settings > Secrets and variables > Actions**.
-2. Go to the **Actions** tab in this GitHub repository: you will see the **Azure Static Web Apps CI/CD** workflow running!
-3. When the workflow completes (usually ~1–2 minutes), your site is live!
-4. The workflow run logs and Azure Portal will display your live URL (e.g., `https://wonderful-island-0a1b2c3d.azurestaticapps.net`).
-
----
-
-## Testing PR Preview Environments
-
-One of the most powerful features of Azure Static Web Apps is automatic **Staging Environments**:
-
-1. Create a new branch:
-   ```bash
-   git checkout -b feature/test-update
-   ```
-2. Make a visual edit in `src/App.tsx`, then commit and push:
-   ```bash
-   git add .
-   git commit -m "feat: test preview environment"
-   git push -u origin feature/test-update
-   ```
-3. Open a **Pull Request** targeting `main` on GitHub.
-4. The GitHub Actions workflow will run automatically.
-5. A GitHub Actions bot will post a comment on your PR with a unique **Staging URL** (e.g., `https://wonderful-island-0a1b2c3d-1.azurestaticapps.net`).
-6. When the PR is merged or closed, the staging environment is automatically deleted!
-
----
-
 ## Local Development
 
-### 1. Run the Frontend Locally
-
 ```bash
-# Install dependencies
+# 1. Install dependencies
 npm install
 
-# Start Vite local development server
+# 2. Start Vite development server
 npm run dev
-```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+# 3. Test production build
+npm run lint
+npm run build
 
-### 2. Emulate the Full Azure SWA Stack (Frontend + API)
-
-To test the frontend and Azure Functions serverless API together locally with authentication and proxying:
-
-```bash
-# Install Azure Static Web Apps CLI
+# 4. Optional: Run full Azure SWA emulator (Frontend + Azure Functions API)
 npm install -g @azure/static-web-apps-cli
-
-# Start the SWA emulator proxying Vite and the API
 swa start http://localhost:5173 --api-location api --run "npm run dev"
 ```
 
-The SWA CLI will start on [http://localhost:4280](http://localhost:4280), proxying requests to `/api/*` and simulating the Azure environment.
+---
+
+## Azure Static Web Apps Deployment Setup
+
+1. Create a **Static Web App** in the [Azure Portal](https://portal.azure.com) on the **Free** tier.
+2. Link your GitHub account and select repository `Open-Source-Ciso/my-public-test-site` and branch `main`.
+3. Build preset configurations:
+   - **App location**: `/`
+   - **Api location**: `api`
+   - **Output location**: `dist`
+4. Azure automatically generates the `AZURE_STATIC_WEB_APPS_API_TOKEN` secret in GitHub.
+5. All future git pushes will build and deploy automatically to your live Azure domain!
 
 ---
 
-## Azure Architecture Evolution Roadmap
+## Honours & Pedigree
 
-As you continue this learning project, here is the recommended path for expanding into more complex Azure cloud elements:
-
-| Stage | Azure Element | Description | Status in this Repo |
-|---|---|---|---|
-| **Phase 1** | **Azure Static Web Apps** | Global CDN hosting, custom domains, free SSL, GitHub Actions CI/CD | **Implemented** |
-| **Phase 2** | **Azure Functions** | Serverless API backend (`/api`), zero-CORS same-origin proxy | **Scaffolded (`/api/status`)** |
-| **Phase 3** | **Azure Cosmos DB** | Serverless NoSQL data store for dynamic app state | *Next Step* |
-| **Phase 4** | **Microsoft Entra ID** | Built-in authentication (`/.auth/login/aad`), RBAC routes | *Next Step* |
-| **Phase 5** | **Application Insights** | Real-time observability, security auditing, and telemetry | *Next Step* |
+| Honour | Total | Notable Years |
+|---|---|---|
+| **European Cup (Champions League)** | **1** | **1967 (Lisbon Lions)** |
+| **Scottish League Championship** | **54** | 1893 to 2024 (9-in-a-row: 1966–1974, 2012–2020) |
+| **Scottish Cup** | **42** | Record Holders (1892 to 2024) |
+| **Scottish League Cup** | **21** | 1957 (7-1 vs Rangers) to 2023 |
+| **Quadruple Treble** | **4** | 2016-17, 2017-18, 2018-19, 2019-20 (Historic World First) |
 
 ---
 
-## Useful Resources
-
-- [Azure Static Web Apps Documentation](https://learn.microsoft.com/azure/static-web-apps/)
-- [Azure Static Web Apps CLI Documentation](https://azure.github.io/static-web-apps-cli/)
-- [GitHub Actions Documentation](https://docs.github.com/en/actions)
-- [Vite Documentation](https://vite.dev/guide/)
+*Hail Hail! Mon the Hoops!*

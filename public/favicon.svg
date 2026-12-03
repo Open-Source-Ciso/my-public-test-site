@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#0078D4"/>
-  <path d="M8 20.5C6.6 20.5 5.5 19.4 5.5 18C5.5 16.7 6.4 15.6 7.7 15.5C8.2 13 10.4 11 13 11C15 11 16.8 12.1 17.6 13.8C18.2 13.3 19 13 20 13C21.7 13 23 14.3 23 16C23.9 16.2 24.5 17 24.5 18C24.5 19.4 23.4 20.5 22 20.5H8Z" fill="#FFFFFF"/>
-  <path d="M16 16L19 19H17V23H15V19H13L16 16Z" fill="#0078D4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="30" fill="#018749" stroke="#FFD700" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="26" fill="#018749" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <!-- Four-leaf clover -->
+  <g fill="#FFFFFF" transform="translate(32,30)">
+    <circle cx="-7" cy="-7" r="7"/>
+    <circle cx="7" cy="-7" r="7"/>
+    <circle cx="-7" cy="7" r="7"/>
+    <circle cx="7" cy="7" r="7"/>
+    <path d="M0,0 Q2,12 8,16 Q4,17 0,8 Z" fill="#FFD700"/>
+  </g>
 </svg>

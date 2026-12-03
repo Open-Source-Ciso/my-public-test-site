@@ -1,8 +1,8 @@
 {
-  "name": "azure-cloud-sandbox",
+  "name": "celtic-fc-fan-hub",
   "private": true,
   "version": "1.0.0",
-  "description": "Azure Static Web App learning sandbox and CI/CD deployment pipeline testbed",
+  "description": "The Celtic Way - Celtic FC Fan Hub, Matchday Centre, and Azure Static Web Apps testbed",
   "type": "module",
   "scripts": {
     "dev": "vite",
